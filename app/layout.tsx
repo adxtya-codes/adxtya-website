@@ -8,8 +8,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aditya // Full-Stack Developer",
+  title: "Aditya Profile",
   description: "Full-stack developer passionate about motion design, clean code, and immersive web experiences.",
+  icons: {
+    icon: [
+      { url: '/favicon_io/favicon.ico', sizes: 'any' },
+      { url: '/favicon_io/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon_io/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/favicon_io/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
     title: "Aditya // Full-Stack Developer",
     description: "Full-stack developer passionate about motion design, clean code, and immersive web experiences.",
@@ -17,9 +27,9 @@ export const metadata: Metadata = {
     siteName: "Aditya's Portfolio",
     images: [
       {
-        url: "/og-image.png",
+        url: "/me.png",
         width: 1200,
-        height: 630,
+        height: 1200,
       },
     ],
     locale: "en_US",
@@ -29,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aditya // Full-Stack Developer",
     description: "Full-stack developer passionate about motion design, clean code, and immersive web experiences.",
-    images: ["/og-image.png"],
+    images: ["/me.png"],
   },
 };
 
