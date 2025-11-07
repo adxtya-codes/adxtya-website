@@ -129,7 +129,6 @@ export default function ContactTerminal() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type your message..."
                   className="flex-1 bg-transparent border-none outline-none text-white placeholder-purple-300/50 font-mono text-lg"
-                  autoFocus
                   required
                 />
                 <motion.span 
