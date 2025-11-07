@@ -7,6 +7,7 @@ import { Send, Github, Linkedin, MessageCircle, RotateCcw } from "lucide-react";
 
 export default function ContactTerminal() {
   const [input, setInput] = useState("");
+  const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const router = useRouter();
@@ -20,11 +21,12 @@ export default function ContactTerminal() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (input.trim()) {
+    if (input.trim() && email.trim()) {
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
         setInput("");
+        setEmail("");
       }, 3000);
     }
   };
@@ -118,16 +120,38 @@ export default function ContactTerminal() {
               action="https://formspree.io/f/xkgpdydy"
               method="POST"
               onSubmit={handleSubmit} 
-              className="space-y-4"
+              className="space-y-6"
             >
+              {/* Email Input */}
               <div className="flex items-center gap-2 font-mono">
-                <span className="neon-text-green">{">"}</span>
+                <span className="neon-text-green">{'>'}</span>
+                <input
+                  type="email"
+                  name="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email..."
+                  className="flex-1 bg-transparent border-none outline-none text-white placeholder-purple-300/50 font-mono text-lg"
+                  required
+                />
+                <motion.span 
+                  className="text-purple-400 text-xl"
+                  animate={{ opacity: [1, 0] }}
+                  transition={{ duration: 0.8, repeat: Infinity }}
+                >
+                  ▊
+                </motion.span>
+              </div>
+
+              {/* Message Input */}
+              <div className="flex items-center gap-2 font-mono">
+                <span className="neon-text-green">{'>'}</span>
                 <input
                   type="text"
                   name="message"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Type your message..."
+                  placeholder="Your message..."
                   className="flex-1 bg-transparent border-none outline-none text-white placeholder-purple-300/50 font-mono text-lg"
                   required
                 />

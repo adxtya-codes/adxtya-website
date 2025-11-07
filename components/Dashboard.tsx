@@ -214,6 +214,18 @@ export default function Dashboard() {
               <p className="text-purple-300">
                 Constantly learning, I thrive on exploring new tools, frameworks, and ideas that shape the modern web.
               </p>
+              
+              {/* GitHub Projects Line */}
+              <motion.p 
+                className="text-lg sm:text-xl font-bold mt-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.1 }}
+              >
+                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent animate-pulse">
+                  ✨ All my projects are on GitHub for you to check out! 😊
+                </span>
+              </motion.p>
             </motion.div>
 
           <motion.div
