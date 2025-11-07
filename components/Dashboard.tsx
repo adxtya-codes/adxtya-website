@@ -223,7 +223,7 @@ export default function Dashboard() {
                 transition={{ delay: 1.1 }}
               >
                 <span className="bg-gradient-to-r from-red-500 via-yellow-400 via-green-400 via-cyan-400 via-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-pulse" style={{ backgroundSize: "200% auto" }}>
-                  ✨ All my projects are on GitHub for you to check out! 😊
+                  ✨ All my projects are on GitHub for you to check out!
                 </span>
               </motion.p>
             </motion.div>
