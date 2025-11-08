@@ -8,8 +8,8 @@ import Image from "next/image";
 
 export default function ContactTerminal() {
   const [input, setInput] = useState("");
-  const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const router = useRouter();
 
@@ -20,15 +20,37 @@ export default function ContactTerminal() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (input.trim() && email.trim()) {
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setInput("");
-        setEmail("");
-      }, 3000);
+    if (!input.trim()) return;
+
+    setIsSubmitting(true);
+
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    formData.append("access_key", "2e94c77f-ba80-40dd-a14a-9550711cc02d");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setSubmitted(true);
+        setTimeout(() => {
+          setSubmitted(false);
+          setInput("");
+        }, 3000);
+      } else {
+        alert("Error: " + data.message);
+      }
+    } catch (error) {
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -154,32 +176,9 @@ export default function ContactTerminal() {
 
           {!submitted ? (
             <form 
-              action="https://formspree.io/f/xkgpdydy"
-              method="POST"
               onSubmit={handleSubmit} 
               className="space-y-6"
             >
-              {/* Email Input */}
-              <div className="flex items-center gap-2 font-mono">
-                <span className="neon-text-green">{'>'}</span>
-                <input
-                  type="email"
-                  name="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email..."
-                  className="flex-1 bg-transparent border-none outline-none text-white placeholder-purple-300/50 font-mono text-lg"
-                  required
-                />
-                <motion.span 
-                  className="text-purple-400 text-xl"
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                >
-                  ▊
-                </motion.span>
-              </div>
-
               {/* Message Input */}
               <div className="flex items-center gap-2 font-mono">
                 <span className="neon-text-green">{'>'}</span>
@@ -203,6 +202,7 @@ export default function ContactTerminal() {
 
               <motion.button
                 type="submit"
+                disabled={isSubmitting}
                 className="relative group/btn w-full sm:w-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -210,7 +210,7 @@ export default function ContactTerminal() {
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600/50 to-white/50 rounded-xl blur group-hover/btn:blur-lg transition-all"></div>
                 <div className="relative flex items-center justify-center gap-3 px-8 py-4 bg-purple-600/80 border-2 border-white/50 rounded-xl backdrop-blur-sm">
                   <Send className="w-5 h-5 text-white" />
-                  <span className="font-mono text-white font-bold">SEND MESSAGE</span>
+                  <span className="font-mono text-white font-bold">{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
                 </div>
               </motion.button>
             </form>
