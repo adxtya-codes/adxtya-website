@@ -6,6 +6,7 @@ import MainContent from "@/components/MainContent";
 import VisualEffects from "@/components/VisualEffects";
 import ParticleBackground from "@/components/ParticleBackground";
 import SoundManager from "@/components/SoundManager";
+import PixelNightSky from "@/components/PixelNightSky";
 
 export default function LevelsPage() {
   useEffect(() => {
@@ -30,15 +31,18 @@ export default function LevelsPage() {
 
   return (
     <motion.main 
-      className="relative min-h-screen bg-dark-bg"
+      className="relative min-h-screen"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
-      <VisualEffects />
-      <ParticleBackground />
+      <div className="fixed inset-0 z-0">
+        <PixelNightSky />
+      </div>
       <SoundManager enabled={true} />
-      <MainContent />
+      <div className="relative z-10">
+        <MainContent />
+      </div>
     </motion.main>
   );
 }

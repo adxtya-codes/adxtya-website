@@ -115,21 +115,24 @@ export default function StartScreen({ onStart, loading }: StartScreenProps) {
             
             <div>
               <motion.h1 
-                className="pixel-font text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-tight relative"
+                className="pixel-font text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-tight relative font-black tracking-wider"
                 style={{
                   color: "#FFFFFF",
-                  textShadow: "0 0 10px #FFFFFF, 0 0 20px #9D00FF, 0 0 30px #9D00FF, 0 0 40px #9D00FF, 0 0 50px #9D00FF",
+                  textShadow: "0 0 3px #FFFFFF, 0 0 8px #9D00FF",
+                  WebkitTextStroke: "2px #000000",
+                  paintOrder: "stroke fill",
                 }}
                 animate={{
                   textShadow: [
-                    "0 0 10px #FFFFFF, 0 0 20px #9D00FF, 0 0 30px #9D00FF, 0 0 40px #9D00FF, 0 0 50px #9D00FF",
-                    "0 0 20px #FFFFFF, 0 0 30px #00FFFF, 0 0 40px #00FFFF, 0 0 50px #9D00FF, 0 0 60px #9D00FF",
-                    "0 0 15px #FFFFFF, 0 0 25px #FF00FF, 0 0 35px #FF00FF, 0 0 45px #9D00FF, 0 0 55px #9D00FF",
-                    "0 0 10px #FFFFFF, 0 0 20px #9D00FF, 0 0 30px #9D00FF, 0 0 40px #9D00FF, 0 0 50px #9D00FF",
+                    "0 0 3px #FFFFFF, 0 0 8px #9D00FF",
+                    "0 0 4px #FFFFFF, 0 0 10px #FF00FF",
+                    "0 0 3px #FFFFFF, 0 0 9px #FF1493",
+                    "0 0 4px #FFFFFF, 0 0 10px #FF0080",
+                    "0 0 3px #FFFFFF, 0 0 8px #9D00FF",
                   ],
                   scale: [1, 1.02, 1.01, 1],
                 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               >
                 ADITYA
               </motion.h1>
@@ -137,9 +140,22 @@ export default function StartScreen({ onStart, loading }: StartScreenProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 0.8 }}
-                className="pixel-font text-sm sm:text-base md:text-xl lg:text-2xl neon-text-purple mt-4"
+                className="pixel-font text-sm sm:text-base md:text-xl lg:text-2xl mt-4 font-bold"
               >
-                // FULL-STACK DEVELOPER
+                <motion.span
+                  className="inline-block bg-gradient-to-r from-orange-500 via-red-500 via-pink-500 via-magenta-500 to-orange-500 bg-clip-text text-transparent"
+                  style={{ backgroundSize: "200% auto" }}
+                  animate={{
+                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  // FULL STACK DEVELOPER
+                </motion.span>
               </motion.p>
             </div>
           </div>

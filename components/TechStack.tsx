@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import Image from "next/image";
 
 interface TechBadge {
   name: string;
@@ -76,7 +77,7 @@ export default function TechStack() {
   };
 
   return (
-    <section className="min-h-screen px-4 py-20 relative bg-black overflow-hidden">
+    <section className="min-h-screen px-4 py-12 relative overflow-hidden">
       {/* Animated background gradient */}
       <motion.div
         className="absolute inset-0 opacity-30"
@@ -139,15 +140,51 @@ export default function TechStack() {
             </span>
           </motion.div>
 
-          <h2 
-            className="text-5xl sm:text-6xl md:text-8xl font-bold pixel-font mb-4"
-            style={{ 
-              color: "#FFFFFF",
-              textShadow: "0 0 20px #9D00FF, 0 0 40px #FFFFFF"
-            }}
-          >
-            TECH ARSENAL
-          </h2>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              whileInView={{ scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+              className="relative"
+            >
+              <Image
+                src="/goku.gif"
+                alt="Goku"
+                width={577}
+                height={577}
+                className="rounded-lg"
+                unoptimized
+              />
+            </motion.div>
+            
+            <h2 
+              className="text-5xl sm:text-6xl md:text-8xl font-bold pixel-font"
+              style={{ 
+                color: "#FFFFFF",
+                textShadow: "0 0 20px #9D00FF, 0 0 40px #FFFFFF"
+              }}
+            >
+              TECH ARSENAL
+            </h2>
+
+            <motion.div
+              initial={{ scale: 0, rotate: 180 }}
+              whileInView={{ scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+              className="relative"
+            >
+              <Image
+                src="/goku.gif"
+                alt="Goku"
+                width={577}
+                height={577}
+                className="rounded-lg"
+                unoptimized
+              />
+            </motion.div>
+          </div>
           <p className="text-xl text-purple-300 font-mono mb-8">
             Aditya's Inventory 🎮
           </p>

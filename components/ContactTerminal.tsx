@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Send, Github, Linkedin, MessageCircle, RotateCcw } from "lucide-react";
+import { Send, Github, Linkedin, MessageCircle, RotateCcw, Calendar } from "lucide-react";
+import Image from "next/image";
 
 export default function ContactTerminal() {
   const [input, setInput] = useState("");
@@ -36,7 +37,7 @@ export default function ContactTerminal() {
   };
 
   return (
-    <section id="contact" className="min-h-screen px-4 py-20 relative flex items-center bg-gradient-to-b from-black via-purple-950/10 to-black">
+    <section id="contact" className="min-h-screen px-4 py-20 relative flex items-center">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-transparent to-transparent"></div>
       <div className="max-w-5xl mx-auto w-full relative z-10">
         <motion.div
@@ -63,20 +64,56 @@ export default function ContactTerminal() {
             </span>
           </motion.div>
 
-          <motion.h2 
-            className="text-5xl sm:text-6xl md:text-8xl font-bold pixel-font mb-4"
-            animate={{
-              textShadow: [
-                "0 0 20px #9D00FF, 0 0 40px #FFFFFF, 0 0 60px #9D00FF",
-                "0 0 30px #FFFFFF, 0 0 50px #9D00FF, 0 0 70px #FFFFFF",
-                "0 0 20px #9D00FF, 0 0 40px #FFFFFF, 0 0 60px #9D00FF",
-              ],
-            }}
-            transition={{ duration: 3, repeat: Infinity }}
-            style={{ color: "#FFFFFF" }}
-          >
-            CONTACT
-          </motion.h2>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              whileInView={{ scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+              className="relative"
+            >
+              <Image
+                src="/dbz.gif"
+                alt="Dragon Ball Z"
+                width={188}
+                height={188}
+                className="rounded-lg"
+                unoptimized
+              />
+            </motion.div>
+            
+            <motion.h2 
+              className="text-5xl sm:text-6xl md:text-8xl font-bold pixel-font"
+              animate={{
+                textShadow: [
+                  "0 0 20px #9D00FF, 0 0 40px #FFFFFF, 0 0 60px #9D00FF",
+                  "0 0 30px #FFFFFF, 0 0 50px #9D00FF, 0 0 70px #FFFFFF",
+                  "0 0 20px #9D00FF, 0 0 40px #FFFFFF, 0 0 60px #9D00FF",
+                ],
+              }}
+              transition={{ duration: 3, repeat: Infinity }}
+              style={{ color: "#FFFFFF" }}
+            >
+              CONTACT
+            </motion.h2>
+
+            <motion.div
+              initial={{ scale: 0, rotate: 180 }}
+              whileInView={{ scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+              className="relative"
+            >
+              <Image
+                src="/dbz.gif"
+                alt="Dragon Ball Z"
+                width={188}
+                height={188}
+                className="rounded-lg"
+                unoptimized
+              />
+            </motion.div>
+          </div>
           <p className="text-xl text-purple-300 font-mono">
             Let's connect 🚀
           </p>
@@ -212,6 +249,7 @@ export default function ContactTerminal() {
             { icon: Github, label: "GitHub", href: "https://github.com/adxtya-codes", color: "#333333", hoverColor: "#24292e" },
             { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/aditya-singh-41a895349", color: "#0A66C2", hoverColor: "#004182" },
             { icon: MessageCircle, label: "Discord", href: "https://discord.com/users/795513026752282644", color: "#5865F2", hoverColor: "#4752C4" },
+            { icon: Calendar, label: "Book Meeting", href: "https://app.cal.com/aditya-singh-ffnuvy/30min", color: "#292929", hoverColor: "#000000" },
           ].map((link, index) => (
             <motion.a
               key={link.label}

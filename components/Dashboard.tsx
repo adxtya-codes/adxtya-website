@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Github, Linkedin, MessageCircle, Mail } from "lucide-react";
+import { Github, Linkedin, MessageCircle, Mail, Calendar } from "lucide-react";
 import { format } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
+import Image from "next/image";
+import PixelNightSky from "./PixelNightSky";
 
 export default function Dashboard() {
   const [currentTime, setCurrentTime] = useState("");
@@ -42,11 +44,11 @@ export default function Dashboard() {
     { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/aditya-singh-41a895349", color: "#0A66C2", hoverColor: "#004182" },
     { icon: MessageCircle, label: "Discord", href: "https://discord.com/users/795513026752282644", color: "#5865F2", hoverColor: "#4752C4" },
     { icon: Mail, label: "Gmail", href: "mailto:singh.aditya8213@gmail.com", color: "#EA4335", hoverColor: "#C5221F" },
+    { icon: Calendar, label: "Book Meeting", href: "https://app.cal.com/aditya-singh-ffnuvy/30min", color: "#292929", hoverColor: "#000000" },
   ];
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden bg-gradient-to-b from-black via-purple-950/20 to-black">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent"></div>
+    <section className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden">
       <div className="max-w-7xl w-full relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -70,15 +72,49 @@ export default function Dashboard() {
             </span>
           </motion.div>
 
-          <h2 
-            className="text-5xl sm:text-6xl md:text-8xl font-bold pixel-font mb-4"
-            style={{ 
-              color: "#FFFFFF",
-              textShadow: "0 0 20px #9D00FF, 0 0 40px #FFFFFF"
-            }}
-          >
-            COMMAND CENTER
-          </h2>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+              className="relative"
+            >
+              <Image
+                src="/naruto.gif"
+                alt="Naruto"
+                width={188}
+                height={188}
+                className="rounded-lg"
+                unoptimized
+              />
+            </motion.div>
+            
+            <h2 
+              className="text-5xl sm:text-6xl md:text-8xl font-bold pixel-font"
+              style={{ 
+                color: "#FFFFFF",
+                textShadow: "0 0 20px #9D00FF, 0 0 40px #FFFFFF"
+              }}
+            >
+              COMMAND CENTER
+            </h2>
+
+            <motion.div
+              initial={{ scale: 0, rotate: 180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+              className="relative"
+            >
+              <Image
+                src="/naruto.gif"
+                alt="Naruto"
+                width={188}
+                height={188}
+                className="rounded-lg"
+                unoptimized
+              />
+            </motion.div>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
