@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import Dashboard from "./Dashboard";
 import TechStack from "./TechStack";
+import Projects from "./Projects";
 import ContactTerminal from "./ContactTerminal";
 
 export default function MainContent() {
@@ -39,6 +40,7 @@ export default function MainContent() {
     <div className="relative">
       <Dashboard />
       <TechStack />
+      <Projects />
       <ContactTerminal />
     </div>
   );

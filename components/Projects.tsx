@@ -15,52 +15,58 @@ interface Project {
 export default function Projects() {
   const projects: Project[] = [
     {
-      title: "AI Chat Platform",
-      description: "Real-time chat application with AI-powered responses and sentiment analysis",
-      stack: ["Next.js", "OpenAI", "WebSocket", "Prisma"],
-      github: "https://github.com/adxtya-codes",
-      demo: "https://demo.example.com",
-      color: "neon-cyan",
+      title: "Resume Tailor",
+      description:
+        "Paste a job description and a resume, as text or a PDF. It drafts a rewrite in the job's own wording, with the original kept beside it so every line can be checked. The prompt forbids adding employers, dates, metrics or skills.",
+      stack: ["Next.js", "TypeScript", "OpenAI"],
+      github: "https://github.com/adxtya-codes/adxtya-resume-tailor",
+      demo: "https://adxtya-resume-tailor.vercel.app",
+      color: "cyan",
     },
     {
-      title: "E-Commerce Dashboard",
-      description: "Full-stack admin dashboard with analytics, inventory management, and payment processing",
-      stack: ["React", "Node.js", "MongoDB", "Stripe"],
-      github: "https://github.com/adxtya-codes",
-      demo: "https://demo.example.com",
-      color: "neon-pink",
+      title: "gouache",
+      description:
+        "Upload a photo, pick one of six styles, and an image model repaints it. The result lands in a session gallery and downloads as a PNG. One page, one API route, no accounts, no database.",
+      stack: ["Next.js 16", "TypeScript", "OpenAI image edit"],
+      github: "https://github.com/adxtya-codes/adxtya-gouache",
+      demo: "https://adxtya-gouache.vercel.app",
+      color: "pink",
     },
     {
-      title: "3D Portfolio Showcase",
-      description: "Interactive 3D portfolio with WebGL animations and immersive user experience",
-      stack: ["Three.js", "React", "GSAP", "Blender"],
-      github: "https://github.com/adxtya-codes",
-      demo: "https://demo.example.com",
-      color: "neon-green",
+      title: "Practice Room",
+      description:
+        "An AI mock interviewer. Paste a job description and an anonymised resume, answer three role-specific questions one at a time, and leave with feedback on each answer plus a short plan for what to practise next.",
+      stack: ["Next.js", "TypeScript", "Gemini"],
+      github: "https://github.com/adxtya-codes/adxtya-mock-interviewer",
+      demo: "https://adxtya-mock-interviewer.vercel.app",
+      color: "green",
     },
     {
-      title: "Blockchain Wallet",
-      description: "Secure cryptocurrency wallet with multi-chain support and DeFi integration",
-      stack: ["Solidity", "Ethers.js", "React", "Web3"],
-      github: "https://github.com/adxtya-codes",
-      demo: "https://demo.example.com",
-      color: "neon-cyan",
+      title: "Remote tech jobs in India",
+      description:
+        "A reproducible analysis of a 5,000-posting India sample: 614 tech postings, 55 remote-only, none tagged junior. Unlabelled pay and unstated work modes stay visible instead of being filled in.",
+      stack: ["Python", "pandas", "SQLite", "SQL"],
+      github: "https://github.com/adxtya-codes/adxtya-job-market-analysis",
+      demo: "https://adxtya-job-market-analysis.vercel.app",
+      color: "cyan",
     },
     {
-      title: "ML Image Classifier",
-      description: "Deep learning model for image classification with 95% accuracy",
-      stack: ["PyTorch", "FastAPI", "React", "Docker"],
-      github: "https://github.com/adxtya-codes",
-      demo: "https://demo.example.com",
-      color: "neon-pink",
+      title: "Six screens to send one application",
+      description:
+        "An independent teardown of LinkedIn's Easy Apply, written from the applicant's side: what the six-screen flow costs, three directions to fix it, the metrics I would judge a redesign by, and a clickable before/after prototype.",
+      stack: ["Product teardown", "Decision doc", "Prototype"],
+      github: "https://github.com/adxtya-codes/adxtya-easyapply-teardown",
+      demo: "https://adxtya-portfolio.vercel.app/projects/easy-apply-prototype/",
+      color: "pink",
     },
     {
-      title: "Social Media Analytics",
-      description: "Real-time social media analytics dashboard with sentiment tracking",
-      stack: ["Python", "Next.js", "PostgreSQL", "Redis"],
-      github: "https://github.com/adxtya-codes",
-      demo: "https://demo.example.com",
-      color: "neon-green",
+      title: "Real Estate Listings",
+      description:
+        "A property listing site: public listings with a validated inquiry form, and a staff admin panel behind server-side role checks so listings change without a developer. Leads land in a real inbox; images are stored in Postgres.",
+      stack: ["Next.js 16", "Prisma", "PostgreSQL", "NextAuth"],
+      github: "https://github.com/adxtya-codes/Real-Estate-Website",
+      demo: "https://realtordemo-main.vercel.app",
+      color: "green",
     },
   ];
 
@@ -95,7 +101,7 @@ export default function Projects() {
             MISSIONS
           </h2>
           <p className="text-lg text-neon-pink font-mono flicker">
-            Completed quests and achievements
+            Things I built because I needed them
           </p>
         </motion.div>
 
@@ -113,7 +119,7 @@ export default function Projects() {
               <motion.div
                 className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300"
                 style={{
-                  background: `radial-gradient(circle at center, var(--${project.color}) 0%, transparent 70%)`,
+                  background: `radial-gradient(circle at center, var(--neon-${project.color}) 0%, transparent 70%)`,
                 }}
               />
               <motion.div
@@ -127,7 +133,7 @@ export default function Projects() {
                   ease: "linear",
                 }}
                 style={{
-                  background: `linear-gradient(90deg, transparent, var(--${project.color}), transparent)`,
+                  background: `linear-gradient(90deg, transparent, var(--neon-${project.color}), transparent)`,
                 }}
               />
 
@@ -145,7 +151,8 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`p-2 neon-border-${project.color} rounded-lg hover:bg-${project.color} hover:bg-opacity-10 transition-all`}
+                        aria-label={`${project.title} source code`}
+                        className={`p-2 neon-border-${project.color} rounded-lg transition-all`}
                       >
                         <Github className={`w-4 h-4 neon-text-${project.color}`} />
                       </a>
@@ -155,7 +162,8 @@ export default function Projects() {
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`p-2 neon-border-${project.color} rounded-lg hover:bg-${project.color} hover:bg-opacity-10 transition-all`}
+                        aria-label={`${project.title} live demo`}
+                        className={`p-2 neon-border-${project.color} rounded-lg transition-all`}
                       >
                         <ExternalLink className={`w-4 h-4 neon-text-${project.color}`} />
                       </a>
@@ -189,6 +197,24 @@ export default function Projects() {
             </motion.div>
           ))}
         </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4, duration: 0.6 }}
+          className="text-center mt-14 text-xs sm:text-sm font-mono text-neon-cyan opacity-70"
+        >
+          Longer write-ups on each, plus the code for every card, at{" "}
+          <a
+            href="https://adxtya-portfolio.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="neon-text-pink underline decoration-dotted"
+          >
+            adxtya-portfolio.vercel.app
+          </a>
+        </motion.p>
       </div>
     </section>
   );
