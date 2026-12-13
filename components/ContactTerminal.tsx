@@ -82,7 +82,7 @@ export default function ContactTerminal() {
               transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             />
             <span className="pixel-font text-xs sm:text-sm neon-text-white relative z-10">
-              ⚡ LEVEL 3 UNLOCKED ⚡
+              ⚡ LEVEL 4 UNLOCKED ⚡
             </span>
           </motion.div>
 

@@ -175,7 +175,7 @@ export default function Projects() {
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-neon-cyan mb-4 font-mono leading-relaxed opacity-80">
+                <p className="text-sm text-neon-cyan mb-4 font-mono leading-relaxed opacity-90">
                   {project.description}
                 </p>
 
